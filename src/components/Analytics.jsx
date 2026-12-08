@@ -1,7 +1,7 @@
 // Analytics section (shown on Home): calories over a chosen interval
 // (Week / Month / 6 Months / Year), picked from a menu in the chart's header,
 // plus the period total and calories burned.
-// Days are the manually finished tracking days, anchored on the active one.
+// Days are the manually finished tracking days, anchored on the day picked on the week strip.
 //
 // In the Week and Month views a day can be tapped on the chart to see its
 // totals and delete it (all its meals). Deleting the current day also goes
@@ -116,12 +116,12 @@ function DayDetails({ dayKey, meals, activeDay, cheat, honoured, onToggleCheat, 
 
 // `profile` already carries the latest logged weight (see App), so maintenance
 // follows your weight as it changes.
-export default function Analytics({ profile, meals, activeDay, onDeleteDay, cheatDays = [], onToggleCheatDay }) {
+export default function Analytics({ profile, meals, activeDay, viewDay = activeDay.date, onDeleteDay, cheatDays = [], onToggleCheatDay }) {
   const [interval, setPeriod] = useState('Week')
   const [selected, setSelected] = useState(null) // 'YYYY-MM-DD' of the tapped day
   const maintenance = tdee(profile).maintenance
   const { bars, total, range, monthly, burned, maintenanceTotal, finished } =
-    periodStats(meals, activeDay.date, interval, maintenance)
+    periodStats(meals, activeDay.date, interval, maintenance, viewDay)
   const chartBars = monthly ? bars : bars.map((b) => ({ ...b, cheat: cheatDays.includes(b.key) }))
   // Only days shown in the current chart can stay selected.
   const selectedKey = !monthly && bars.some((b) => b.key === selected) ? selected : null

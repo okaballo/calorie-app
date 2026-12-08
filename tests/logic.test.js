@@ -197,3 +197,11 @@ test('musclesOn counts exercises, logged sets and the last day per muscle', () =
   assert.equal(all.Back.last, '2026-06-16')
   assert.deepEqual(musclesOn([]), {})
 })
+
+test('the week chart follows the day picked on the week strip', () => {
+  const meals = [meal('2026-06-09', 1800), meal('2026-06-17', 500)]
+  const stats = periodStats(meals, '2026-06-17', 'Week', 2000, '2026-06-10') // swiped back one week
+  assert.equal(stats.bars[0].key, '2026-06-08')
+  assert.equal(stats.total.calories, 1800)
+  assert.equal(stats.finished, 1) // a past week has no day in progress
+})

@@ -191,7 +191,7 @@ export const divideBatch = (totals, rawGrams, portions) => {
 export const INTERVALS = ['Week', 'Month', '6 Months', 'Year']
 
 /**
- * Chart data for the period around the active tracking day.
+ * Chart data for the period around `anchorDate` (the day picked on the week strip, default the active day).
  *   Week      7 daily bars (the week containing the active day)
  *   Month     one bar per day of the active day's month
  *   6 Months  6 monthly bars ending with the active month
@@ -213,10 +213,10 @@ export const INTERVALS = ['Week', 'Month', '6 Months', 'Year']
  *     missing data, not a day of eating 0 kcal
  *   maintenanceTotal  maintenance x those same days, the baseline to compare
  */
-export const periodStats = (meals, activeDate, interval, maintenance = 0) => {
+export const periodStats = (meals, activeDate, interval, maintenance = 0, anchorDate = activeDate) => {
   const byDay = dayTotals(meals)
 
-  const anchor = parseDay(activeDate)
+  const anchor = parseDay(anchorDate)
   const y = anchor.getFullYear()
   const m = anchor.getMonth()
   let start

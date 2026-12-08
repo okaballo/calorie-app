@@ -434,7 +434,7 @@ export default function App() {
         onSaveTemplate={(template) => setTemplates((list) => [template, ...list])}
         onDeleteMeal={(id) => setMeals((list) => list.filter((m) => m.id !== id))}
         analytics={
-          <Analytics profile={planProfile} meals={meals} activeDay={activeDay} onDeleteDay={deleteDay}
+          <Analytics profile={planProfile} meals={meals} activeDay={activeDay} viewDay={shownDay} onDeleteDay={deleteDay}
             cheatDays={cheatDays} onToggleCheatDay={toggleCheatDay} />
         }
       />
